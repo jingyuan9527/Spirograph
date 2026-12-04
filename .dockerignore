@@ -1,0 +1,15 @@
+.git
+.gitignore
+.github
+bin
+web/node_modules
+web/dist
+web/playwright-report
+web/test-results
+node_modules
+docs
+*.md
+.env
+.env.*
+Dockerfile
+docker-compose.yml
