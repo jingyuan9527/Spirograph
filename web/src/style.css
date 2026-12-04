@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+}
+
+:root {
+  --bg: #0b0f14;
+  --surface: #101823;
+  --surface-2: #16212e;
+  --border: #20303f;
+  --text: #e7eef7;
+  --muted: #8aa0b8;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --shadow: 0 18px 40px -22px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d9e2ee;
+  --text: #101c2d;
+  --muted: #5d7089;
+  --accent: #0891b2;
+  --accent-2: #7c3aed;
+  --shadow: 0 18px 40px -26px rgb(15 35 60 / 0.35);
+  color-scheme: light;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors;
+  }
+  .btn:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    color: var(--accent);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: #04121a;
+  }
+  .btn-primary:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--accent) 84%, white);
+    color: #04121a;
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+  }
+  .btn-danger:hover {
+    border-color: #f87171;
+    color: #f87171;
+  }
+  .panel {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] text-muted;
+  }
+  .seg {
+    @apply inline-flex rounded-lg border border-line bg-surface-2 p-0.5;
+  }
+  .seg > button {
+    @apply rounded-md px-2.5 py-1 text-[12px] font-medium text-muted transition-colors;
+  }
+  .seg > button[data-active='true'] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  }
+  .field-label {
+    @apply flex items-center justify-between text-[11px] font-medium tracking-wide text-muted uppercase;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-[13px] text-ink outline-none;
+  }
+  .field:focus {
+    border-color: var(--accent);
+  }
+  .section-title {
+    @apply text-[12px] font-semibold tracking-wide text-ink;
+  }
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-lg border border-transparent text-muted transition-colors;
+  }
+  .icon-btn:hover {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+}
+
+.canvas-bg {
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--accent-2) 7%, transparent), transparent 60%),
+    var(--surface);
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.thin-scroll {
+  scrollbar-gutter: stable;
+}
+
+/* 范围滑块滑轨高度统一，避免各浏览器差异过大 */
+input[type='range'] {
+  height: 20px;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.dialog-enter-active,
+.dialog-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+.dialog-enter-from,
+.dialog-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
