@@ -1,0 +1,168 @@
+{
+  "description": "前后端共享校验夹具。expect.codes 中的每个错误码都必须出现；valid 必须一致。",
+  "cases": [
+    {
+      "name": "合法内切",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-inner-ok",
+        "name": "合法内切",
+        "mode": "inner",
+        "baseTeeth": 110,
+        "rollingTeeth": 66,
+        "penHoles": [0.24, 0.4, 0.56, 0.7],
+        "defaults": { "holeIndex": 2, "color": "#22d3ee", "lineWidth": 1.8, "speed": 1 },
+        "meta": { "source": "builtin", "category": "rose" }
+      },
+      "expect": { "valid": true, "codes": [] }
+    },
+    {
+      "name": "合法外切",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-outer-ok",
+        "name": "合法外切",
+        "mode": "outer",
+        "baseTeeth": 91,
+        "rollingTeeth": 39,
+        "penHoles": [0.38, 0.54, 0.7, 0.84],
+        "defaults": { "holeIndex": 2, "color": "#67e8f9", "lineWidth": 1.4, "speed": 0.9 },
+        "meta": { "source": "builtin", "category": "snowflake" }
+      },
+      "expect": { "valid": true, "codes": [] }
+    },
+    {
+      "name": "内切滚动齿数不小于基准",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-inner-ratio",
+        "name": "内切齿比非法",
+        "mode": "inner",
+        "baseTeeth": 96,
+        "rollingTeeth": 96,
+        "penHoles": [0.5]
+      },
+      "expect": { "valid": false, "codes": ["E_MODE_RATIO"] }
+    },
+    {
+      "name": "齿数越界",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-teeth",
+        "name": "齿数越界",
+        "mode": "inner",
+        "baseTeeth": 8,
+        "rollingTeeth": 3,
+        "penHoles": [0.5]
+      },
+      "expect": { "valid": false, "codes": ["E_TEETH_RANGE"] }
+    },
+    {
+      "name": "花瓣数过少",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-lobes-low",
+        "name": "花瓣过少",
+        "mode": "inner",
+        "baseTeeth": 12,
+        "rollingTeeth": 6,
+        "penHoles": [0.5]
+      },
+      "expect": { "valid": false, "codes": ["E_LOBES_RANGE"] }
+    },
+    {
+      "name": "花瓣数过多",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-lobes-high",
+        "name": "花瓣过多",
+        "mode": "inner",
+        "baseTeeth": 240,
+        "rollingTeeth": 239,
+        "penHoles": [0.5]
+      },
+      "expect": { "valid": false, "codes": ["E_LOBES_RANGE"] }
+    },
+    {
+      "name": "笔孔比例越界",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-hole",
+        "name": "笔孔越界",
+        "mode": "inner",
+        "baseTeeth": 96,
+        "rollingTeeth": 36,
+        "penHoles": [0.99]
+      },
+      "expect": { "valid": false, "codes": ["E_HOLE_RANGE"] }
+    },
+    {
+      "name": "近圆退化",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-near-circle",
+        "name": "近圆退化",
+        "mode": "inner",
+        "baseTeeth": 240,
+        "rollingTeeth": 6,
+        "penHoles": [0.5]
+      },
+      "expect": { "valid": false, "codes": ["E_NEAR_CIRCLE"] }
+    },
+    {
+      "name": "样式范围非法",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-style",
+        "name": "样式非法",
+        "mode": "outer",
+        "baseTeeth": 60,
+        "rollingTeeth": 24,
+        "penHoles": [0.5],
+        "defaults": { "color": "red", "lineWidth": 9, "speed": 20 }
+      },
+      "expect": { "valid": false, "codes": ["E_STYLE_RANGE"] }
+    },
+    {
+      "name": "默认孔索引越界",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-hole-index",
+        "name": "孔索引越界",
+        "mode": "inner",
+        "baseTeeth": 96,
+        "rollingTeeth": 36,
+        "penHoles": [0.5, 0.7],
+        "defaults": { "holeIndex": 5 }
+      },
+      "expect": { "valid": false, "codes": ["E_HOLE_RANGE"] }
+    },
+    {
+      "name": "笔孔为空",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-empty-holes",
+        "name": "笔孔为空",
+        "mode": "inner",
+        "baseTeeth": 96,
+        "rollingTeeth": 36,
+        "penHoles": []
+      },
+      "expect": { "valid": false, "codes": ["E_PENHOLES_EMPTY"] }
+    },
+    {
+      "name": "未知分类",
+      "config": {
+        "schemaVersion": 1,
+        "id": "case-category",
+        "name": "未知分类",
+        "mode": "inner",
+        "baseTeeth": 96,
+        "rollingTeeth": 36,
+        "penHoles": [0.5],
+        "meta": { "category": "unknown" }
+      },
+      "expect": { "valid": false, "codes": ["E_CATEGORY"] }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# 占位文件：保证首次 clone 后 go build 的 go:embed 能通过。
+# 前端构建（npm run build）会用真实产物覆盖此目录。

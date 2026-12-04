@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-star-02",
+  "name": "铂金星芒",
+  "mode": "outer",
+  "baseTeeth": 90,
+  "rollingTeeth": 18,
+  "penHoles": [
+    0.62,
+    0.78,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#f59e0b",
+    "lineWidth": 1.7,
+    "speed": 1.2
+  },
+  "meta": {
+    "description": "外切 90:18 · 6 瓣 · 笔孔 94%",
+    "tags": [
+      "星形尖角",
+      "外切",
+      "6瓣"
+    ],
+    "category": "star",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

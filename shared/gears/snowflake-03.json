@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-snowflake-03",
+  "name": "极光雪花",
+  "mode": "outer",
+  "baseTeeth": 90,
+  "rollingTeeth": 50,
+  "penHoles": [
+    0.4,
+    0.56,
+    0.72,
+    0.86
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#a5f3fc",
+    "lineWidth": 1.4,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "外切 90:50 · 14 瓣 · 笔孔 72%",
+    "tags": [
+      "雪花花边",
+      "外切",
+      "14瓣"
+    ],
+    "category": "snowflake",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

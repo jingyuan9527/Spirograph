@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-03",
+  "name": "对称几何",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 70,
+  "penHoles": [
+    0.2,
+    0.36,
+    0.52,
+    0.66
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#4ade80",
+    "lineWidth": 2.2,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 112:70 · 8 瓣 · 笔孔 52%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "8瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

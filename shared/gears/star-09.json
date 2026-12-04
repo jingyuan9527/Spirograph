@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-star-09",
+  "name": "星尘星芒",
+  "mode": "inner",
+  "baseTeeth": 105,
+  "rollingTeeth": 14,
+  "penHoles": [
+    0.7,
+    0.86,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#fef08a",
+    "lineWidth": 1.8,
+    "speed": 1.2
+  },
+  "meta": {
+    "description": "内切 105:14 · 15 瓣 · 笔孔 94%",
+    "tags": [
+      "星形尖角",
+      "内切",
+      "15瓣"
+    ],
+    "category": "star",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

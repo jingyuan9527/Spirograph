@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-04",
+  "name": "晨露玫瑰",
+  "mode": "inner",
+  "baseTeeth": 108,
+  "rollingTeeth": 48,
+  "penHoles": [
+    0.3,
+    0.46,
+    0.62,
+    0.76
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#a78bfa",
+    "lineWidth": 1.9,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 108:48 · 9 瓣 · 笔孔 62%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "9瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

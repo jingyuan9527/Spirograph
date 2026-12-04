@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-06",
+  "name": "方格几何",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 21,
+  "penHoles": [
+    0.18,
+    0.34,
+    0.5,
+    0.64
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#10b981",
+    "lineWidth": 2.4,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 112:21 · 16 瓣 · 笔孔 50%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "16瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

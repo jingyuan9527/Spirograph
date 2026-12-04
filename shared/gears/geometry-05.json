@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-05",
+  "name": "棱镜几何",
+  "mode": "inner",
+  "baseTeeth": 108,
+  "rollingTeeth": 63,
+  "penHoles": [
+    0.22,
+    0.38,
+    0.54,
+    0.68
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#a3e635",
+    "lineWidth": 2.3,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 108:63 · 12 瓣 · 笔孔 54%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "12瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

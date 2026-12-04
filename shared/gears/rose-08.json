@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-08",
+  "name": "琥珀玫瑰",
+  "mode": "inner",
+  "baseTeeth": 120,
+  "rollingTeeth": 55,
+  "penHoles": [
+    0.42,
+    0.58,
+    0.74,
+    0.88
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#38bdf8",
+    "lineWidth": 1.6,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 120:55 · 24 瓣 · 笔孔 74%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "24瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-01",
+  "name": "等辉几何",
+  "mode": "inner",
+  "baseTeeth": 111,
+  "rollingTeeth": 37,
+  "penHoles": [
+    0.12,
+    0.26,
+    0.42,
+    0.56
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#34d399",
+    "lineWidth": 2.4,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 111:37 · 3 瓣 · 笔孔 42%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "3瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-dense-02",
+  "name": "幽紫繁丝",
+  "mode": "inner",
+  "baseTeeth": 120,
+  "rollingTeeth": 65,
+  "penHoles": [
+    0.54,
+    0.7,
+    0.86,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#c084fc",
+    "lineWidth": 1,
+    "speed": 1.4
+  },
+  "meta": {
+    "description": "内切 120:65 · 24 瓣 · 笔孔 86%",
+    "tags": [
+      "繁密细线",
+      "内切",
+      "24瓣"
+    ],
+    "category": "dense",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

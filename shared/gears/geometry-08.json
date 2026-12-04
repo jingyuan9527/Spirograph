@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-08",
+  "name": "镜像几何",
+  "mode": "outer",
+  "baseTeeth": 95,
+  "rollingTeeth": 25,
+  "penHoles": [
+    0.2,
+    0.36,
+    0.52,
+    0.66
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#6ee7b7",
+    "lineWidth": 2.3,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "外切 95:25 · 24 瓣 · 笔孔 52%",
+    "tags": [
+      "几何对称",
+      "外切",
+      "24瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

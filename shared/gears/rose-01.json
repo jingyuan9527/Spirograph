@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-01",
+  "name": "绯红玫瑰",
+  "mode": "inner",
+  "baseTeeth": 110,
+  "rollingTeeth": 66,
+  "penHoles": [
+    0.24,
+    0.4,
+    0.56,
+    0.7
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#22d3ee",
+    "lineWidth": 1.8,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 110:66 · 5 瓣 · 笔孔 56%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "5瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

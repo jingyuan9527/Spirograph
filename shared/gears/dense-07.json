@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-dense-07",
+  "name": "千丝繁丝",
+  "mode": "inner",
+  "baseTeeth": 90,
+  "rollingTeeth": 44,
+  "penHoles": [
+    0.5,
+    0.66,
+    0.82,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#d8b4fe",
+    "lineWidth": 1,
+    "speed": 1.4
+  },
+  "meta": {
+    "description": "内切 90:44 · 45 瓣 · 笔孔 82%",
+    "tags": [
+      "繁密细线",
+      "内切",
+      "45瓣"
+    ],
+    "category": "dense",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

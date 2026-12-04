@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-09",
+  "name": "圆融几何",
+  "mode": "inner",
+  "baseTeeth": 120,
+  "rollingTeeth": 44,
+  "penHoles": [
+    0.12,
+    0.28,
+    0.44,
+    0.58
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#22c55e",
+    "lineWidth": 2.1,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 120:44 · 30 瓣 · 笔孔 44%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "30瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

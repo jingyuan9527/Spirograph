@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-snowflake-09",
+  "name": "冷杉雪花",
+  "mode": "outer",
+  "baseTeeth": 84,
+  "rollingTeeth": 44,
+  "penHoles": [
+    0.46,
+    0.62,
+    0.78,
+    0.92
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#99f6e4",
+    "lineWidth": 1.2,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "外切 84:44 · 32 瓣 · 笔孔 78%",
+    "tags": [
+      "雪花花边",
+      "外切",
+      "32瓣"
+    ],
+    "category": "snowflake",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

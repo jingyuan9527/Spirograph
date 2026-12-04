@@ -1,0 +1,65 @@
+{
+  "description": "前后端共享几何夹具。bbox 允许 ±0.5 模型单位误差；sampleCount/tEnd 需一致。",
+  "cases": [
+    {
+      "name": "内切玫瑰五瓣",
+      "config": {
+        "schemaVersion": 1,
+        "id": "render-inner",
+        "name": "内切玫瑰",
+        "mode": "inner",
+        "baseTeeth": 110,
+        "rollingTeeth": 66,
+        "penHoles": [0.24, 0.4, 0.56, 0.7],
+        "defaults": { "holeIndex": 2 }
+      },
+      "holeIndex": 2,
+      "expect": {
+        "lobes": 5,
+        "sampleCount": 1024,
+        "tEnd": 18.84955592153876,
+        "bbox": { "minX": -66.7873, "minY": -77.3068, "maxX": 80.96, "maxY": 77.3068 }
+      }
+    },
+    {
+      "name": "外切星形六瓣",
+      "config": {
+        "schemaVersion": 1,
+        "id": "render-outer",
+        "name": "外切星形",
+        "mode": "outer",
+        "baseTeeth": 90,
+        "rollingTeeth": 18,
+        "penHoles": [0.62, 0.78, 0.94],
+        "defaults": { "holeIndex": 2 }
+      },
+      "holeIndex": 2,
+      "expect": {
+        "lobes": 6,
+        "sampleCount": 1024,
+        "tEnd": 6.283185307179586,
+        "bbox": { "minX": -124.92, "minY": -121.7888, "maxX": 112.553, "maxY": 121.7888 }
+      }
+    },
+    {
+      "name": "内切繁密七十二瓣",
+      "config": {
+        "schemaVersion": 1,
+        "id": "render-dense",
+        "name": "繁密七十二瓣",
+        "mode": "inner",
+        "baseTeeth": 144,
+        "rollingTeeth": 70,
+        "penHoles": [0.5, 0.66, 0.82, 0.94],
+        "defaults": { "holeIndex": 2 }
+      },
+      "holeIndex": 2,
+      "expect": {
+        "lobes": 72,
+        "sampleCount": 5184,
+        "tEnd": 219.9114857512855,
+        "bbox": { "minX": -131.4, "minY": -131.4, "maxX": 131.4, "maxY": 131.4 }
+      }
+    }
+  ]
+}

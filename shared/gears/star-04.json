@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-star-04",
+  "name": "烈焰星芒",
+  "mode": "outer",
+  "baseTeeth": 90,
+  "rollingTeeth": 54,
+  "penHoles": [
+    0.66,
+    0.82,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#fb923c",
+    "lineWidth": 1.7,
+    "speed": 1.2
+  },
+  "meta": {
+    "description": "外切 90:54 · 8 瓣 · 笔孔 94%",
+    "tags": [
+      "星形尖角",
+      "外切",
+      "8瓣"
+    ],
+    "category": "star",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

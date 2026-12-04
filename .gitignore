@@ -1,0 +1,25 @@
+# Go
+/bin/
+/server
+*.exe
+*.test
+
+# Node
+node_modules/
+web/dist/*
+!web/dist/.gitkeep
+web/.vite/
+web/playwright-report/
+web/test-results/
+coverage/
+
+# 环境与密钥
+.env
+.env.local
+.env.*.local
+
+# 工具与系统
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-07",
+  "name": "流线几何",
+  "mode": "inner",
+  "baseTeeth": 120,
+  "rollingTeeth": 42,
+  "penHoles": [
+    0.16,
+    0.32,
+    0.48,
+    0.62
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#5eead4",
+    "lineWidth": 2.2,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 120:42 · 20 瓣 · 笔孔 48%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "20瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

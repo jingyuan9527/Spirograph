@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-10",
+  "name": "星阵几何",
+  "mode": "outer",
+  "baseTeeth": 87,
+  "rollingTeeth": 33,
+  "penHoles": [
+    0.17,
+    0.33,
+    0.49,
+    0.63
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#84cc16",
+    "lineWidth": 2.2,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "外切 87:33 · 40 瓣 · 笔孔 49%",
+    "tags": [
+      "几何对称",
+      "外切",
+      "40瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

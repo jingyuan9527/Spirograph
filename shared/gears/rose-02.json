@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-02",
+  "name": "青蓝玫瑰",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 48,
+  "penHoles": [
+    0.32,
+    0.48,
+    0.64,
+    0.78
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#f472b6",
+    "lineWidth": 1.8,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 112:48 · 7 瓣 · 笔孔 64%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "7瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

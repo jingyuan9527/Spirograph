@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-star-07",
+  "name": "流光星芒",
+  "mode": "inner",
+  "baseTeeth": 110,
+  "rollingTeeth": 20,
+  "penHoles": [
+    0.72,
+    0.88,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#f97316",
+    "lineWidth": 1.9,
+    "speed": 1.2
+  },
+  "meta": {
+    "description": "内切 110:20 · 11 瓣 · 笔孔 94%",
+    "tags": [
+      "星形尖角",
+      "内切",
+      "11瓣"
+    ],
+    "category": "star",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

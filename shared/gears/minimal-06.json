@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-minimal-06",
+  "name": "静水简约",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 14,
+  "penHoles": [
+    0.7,
+    0.86,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#e5e7eb",
+    "lineWidth": 3,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "内切 112:14 · 8 瓣 · 笔孔 94%",
+    "tags": [
+      "简约大孔",
+      "内切",
+      "8瓣"
+    ],
+    "category": "minimal",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

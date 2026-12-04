@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-dense-08",
+  "name": "暗纹繁丝",
+  "mode": "inner",
+  "baseTeeth": 100,
+  "rollingTeeth": 54,
+  "penHoles": [
+    0.52,
+    0.68,
+    0.84,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#c4b5fd",
+    "lineWidth": 0.9,
+    "speed": 1.4
+  },
+  "meta": {
+    "description": "内切 100:54 · 50 瓣 · 笔孔 84%",
+    "tags": [
+      "繁密细线",
+      "内切",
+      "50瓣"
+    ],
+    "category": "dense",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

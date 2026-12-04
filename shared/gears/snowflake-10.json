@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-snowflake-10",
+  "name": "月光雪花",
+  "mode": "outer",
+  "baseTeeth": 92,
+  "rollingTeeth": 52,
+  "penHoles": [
+    0.5,
+    0.66,
+    0.82,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#cffafe",
+    "lineWidth": 1.3,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "外切 92:52 · 36 瓣 · 笔孔 82%",
+    "tags": [
+      "雪花花边",
+      "外切",
+      "36瓣"
+    ],
+    "category": "snowflake",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-06",
+  "name": "珊瑚玫瑰",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 49,
+  "penHoles": [
+    0.28,
+    0.44,
+    0.6,
+    0.74
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#fb7185",
+    "lineWidth": 1.6,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 112:49 · 16 瓣 · 笔孔 60%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "16瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

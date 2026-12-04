@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-04",
+  "name": "秩序几何",
+  "mode": "inner",
+  "baseTeeth": 110,
+  "rollingTeeth": 33,
+  "penHoles": [
+    0.13,
+    0.29,
+    0.45,
+    0.59
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#86efac",
+    "lineWidth": 2.5,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 110:33 · 10 瓣 · 笔孔 45%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "10瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

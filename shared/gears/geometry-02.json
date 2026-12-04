@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-geometry-02",
+  "name": "同心几何",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 28,
+  "penHoles": [
+    0.15,
+    0.31,
+    0.47,
+    0.61
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#2dd4bf",
+    "lineWidth": 2.6,
+    "speed": 0.8
+  },
+  "meta": {
+    "description": "内切 112:28 · 4 瓣 · 笔孔 47%",
+    "tags": [
+      "几何对称",
+      "内切",
+      "4瓣"
+    ],
+    "category": "geometry",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-snowflake-05",
+  "name": "碎冰雪花",
+  "mode": "outer",
+  "baseTeeth": 88,
+  "rollingTeeth": 56,
+  "penHoles": [
+    0.42,
+    0.58,
+    0.74,
+    0.88
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#7dd3fc",
+    "lineWidth": 1.3,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "外切 88:56 · 18 瓣 · 笔孔 74%",
+    "tags": [
+      "雪花花边",
+      "外切",
+      "18瓣"
+    ],
+    "category": "snowflake",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

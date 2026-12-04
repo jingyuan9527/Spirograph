@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-minimal-09",
+  "name": "轻描简约",
+  "mode": "outer",
+  "baseTeeth": 91,
+  "rollingTeeth": 7,
+  "penHoles": [
+    0.7,
+    0.86,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#b6c2cf",
+    "lineWidth": 3,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "外切 91:7 · 14 瓣 · 笔孔 94%",
+    "tags": [
+      "简约大孔",
+      "外切",
+      "14瓣"
+    ],
+    "category": "minimal",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-09",
+  "name": "雾青玫瑰",
+  "mode": "inner",
+  "baseTeeth": 96,
+  "rollingTeeth": 45,
+  "penHoles": [
+    0.3,
+    0.46,
+    0.62,
+    0.76
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#f97316",
+    "lineWidth": 1.5,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 96:45 · 32 瓣 · 笔孔 62%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "32瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

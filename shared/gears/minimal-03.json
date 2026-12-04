@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-minimal-03",
+  "name": "留白简约",
+  "mode": "inner",
+  "baseTeeth": 110,
+  "rollingTeeth": 22,
+  "penHoles": [
+    0.72,
+    0.88,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#f1f5f9",
+    "lineWidth": 3,
+    "speed": 0.9
+  },
+  "meta": {
+    "description": "内切 110:22 · 5 瓣 · 笔孔 94%",
+    "tags": [
+      "简约大孔",
+      "内切",
+      "5瓣"
+    ],
+    "category": "minimal",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-star-08",
+  "name": "青焰星芒",
+  "mode": "outer",
+  "baseTeeth": 96,
+  "rollingTeeth": 60,
+  "penHoles": [
+    0.66,
+    0.82,
+    0.94
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#facc15",
+    "lineWidth": 1.7,
+    "speed": 1.2
+  },
+  "meta": {
+    "description": "外切 96:60 · 13 瓣 · 笔孔 94%",
+    "tags": [
+      "星形尖角",
+      "外切",
+      "13瓣"
+    ],
+    "category": "star",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}

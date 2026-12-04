@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-rose-03",
+  "name": "暮金玫瑰",
+  "mode": "inner",
+  "baseTeeth": 112,
+  "rollingTeeth": 42,
+  "penHoles": [
+    0.4,
+    0.56,
+    0.72,
+    0.86
+  ],
+  "defaults": {
+    "holeIndex": 2,
+    "color": "#fbbf24",
+    "lineWidth": 1.7,
+    "speed": 1
+  },
+  "meta": {
+    "description": "内切 112:42 · 8 瓣 · 笔孔 72%",
+    "tags": [
+      "经典玫瑰",
+      "内切",
+      "8瓣"
+    ],
+    "category": "rose",
+    "source": "builtin",
+    "createdAt": "2026-12-04T00:00:00Z"
+  }
+}
