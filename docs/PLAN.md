@@ -179,17 +179,19 @@ Spirograph/
 
 ### 7.1 布局
 
-- 桌面（≥1024px）三栏：左 280px 齿轮栏 / 中画布自适应 / 右 320px 参数栏。
-- 移动端：画布 55svh 在上（含紧凑工具条），下半为 Tab 面板：预设 / 我的 / 参数。
+- 桌面（≥1024px）三栏：左 280px（xl 320px）齿轮栏 / 中画布自适应 / 右 340px（xl 360px）参数栏。
+- 移动端：画布在上（含紧凑工具条），下半 40dvh 为两个 Tab：预设库（内含预设/我的切换）、参数。
 - 顶部窄栏：品牌、主题切换、MCP 状态徽标（连接提示，不发起调用）。
 - 面板共用同一套 CSS 变量与组件样式。
 
 ### 7.2 齿轮栏（预设为主）
 
-- Tab：预设（60 条分组）/ 我的（导入、分享保存、MCP 生成）/ 参数（移动端）。
+- Tab：预设库（60 条分组）/ 我的齿轮（导入、分享保存、AI 生成）在同一面板内切换；移动端该面板与参数面板并列。
 - 预设分 6 组折叠：经典玫瑰 / 星形尖角 / 雪花花边 / 几何对称 / 繁密细线 / 简约大孔；组内 10 条。
-- 列表项：缩略轨迹预览（低采样 128 点、单色描边，懒加载）+ 名称 + 齿比标签 + 收藏。
-- 搜索框跨组过滤；收藏置顶；“我的”显示来源标记（手工/导入/AI）。
+- 列表项：缩略轨迹预览（按花瓣数自适应采样 180–1400 点、单色描边）+ 名称 + 齿比标签 + 收藏。
+- 搜索框跨组过滤；收藏在组内与「我的」列表前置；「我的」对 AI 来源显示标记。
+- 导入 JSON、新建（从空白齿轮开始）。
+- 移动端与桌面同逻辑。
 - 导入 JSON、新建（从当前参数另存）。
 - 移动端与桌面同逻辑。
 
@@ -204,15 +206,16 @@ Spirograph/
 
 ### 7.4 画布工具条
 
-播放/暂停、重播、速度（0.25x–8x）、清空、适配视图、导轨开关、导出。
+播放/暂停、重播、进度百分比、速度（0.25x–8x）、清空；导轨开关在顶栏（虚线节圆）。
 清空 = 停止并清轨迹、保留齿轮与参数、回到 t=0；按钮变“重播”。
-Space 暂停/播放（输入框聚焦时忽略）。
+Space 暂停/播放，R 重播，C 清空（输入框聚焦时忽略）。视图固定按模型范围对称适配，不提供缩放平移。
 
 ### 7.5 状态管理（Pinia）
 
-- `useGearStore`：预设（来自 `@shared/gears`）、我的、当前选中、工作副本、dirty、CRUD、导入导出、签名检查、localStorage 同步。
-- `useWorkbenchStore`：mode/teeth/hole/color/lineWidth/speed/guides、播放进度、视图变换。
-- `useSettingsStore`：主题、上次选中、记忆状态。
+- `useGearStore`：预设（来自 `@shared/gears`）、我的、CRUD、导入、签名检查、localStorage 同步。
+- `useWorkbenchStore`：当前工作副本（mode/teeth/penHoles/defaults）、选中 id、dirty、分享预览、播放状态与重播/清空信号、localStorage 同步。
+- `useSettingsStore`：主题、导轨开关、收藏、上次选中、记忆状态。
+- `useUiStore`：Toast、确认框、命名输入框等全局浮层。
 - 持久化键：`spiro:gears:v1`、`spiro:workbench:v1`、`spiro:settings:v1`；带 `schemaVersion` 迁移。
 
 ### 7.6 分享
@@ -228,7 +231,7 @@ Space 暂停/播放（输入框聚焦时忽略）。
 - 完整曲线包围盒 + 2% 边距，不含齿轮/导轨。
 - SVG：`<path d>` + `stroke-linecap/linejoin=round`，背景可选 `<rect>`。
 - PNG：离屏 Canvas 按 1024 长边基准 × 倍数重绘，透明背景用 alpha。
-- 文件名：`齿轮名-YYYYMMDD-HHmm`。
+- 文件名：`齿轮名.ext`，PNG 追加 `@1x/@2x/@4x`（同名校验后写入）。
 
 ## 8. 后端设计
 
@@ -293,16 +296,14 @@ LOG_LEVEL=info
 
 ## 11. 测试
 
-- Vitest：gcd/lobes/闭合性/采样边界、校验（共享夹具）、分享编解码、localStorage 迁移、SVG 生成、预设完整性（60 条、签名唯一、分类各 10）。
-- Go test：schema 解析/校验（同一夹具）、几何派生与 `render-cases` 校验和、share 链接与前端口径一致、MCP 工具调用（initialize/tools/list/tools/call）与错误码、SVG 输出、handler 限流。
-- Playwright 冒烟（Vite dev + `page.route` mock `/api/health`）：
-  1. 首屏默认预设播放/暂停状态正确；
-  2. 切换预设分组与预设 → 参数变化 → 重播；
-  3. 齿数/孔位调整触发警告条；
-  4. 导出 PNG/SVG 触发下载；
-  5. 分享链接打开为预览态并可保存；
-  6. 刷新后“我的”齿轮仍在；
-  7. 移动端布局 Tab 切换可用。
+- Vitest（4 个文件、25 个用例）：gcd/lobes/闭合区间/采样、校验与去重（共享夹具）、分享编解码、SVG/导出布局（`render-cases`）。
+- Go test：schema 解析/校验（同一夹具）、几何派生、SVG 输出、60 条预设完整性（数量/分组/签名唯一）、share 链接与前端口径一致、MCP 工具调用与错误码、handler 与 SPA 回退。
+- Playwright 冒烟（Vite dev，桌面 1440×900 + Pixel 7 双项目）：
+  1. 首屏默认预设绘制到画布；
+  2. 切换预设、内切/外切与主题；
+  3. 分享链接在新页面打开为预览态；
+  4. 保存齿轮后刷新仍在「我的齿轮」；
+  5. 移动端无横向滚动、底部 Tab 可切换。
 - 不引入视觉快照，避免跨平台抖动。
 
 ## 12. 部署
@@ -311,7 +312,7 @@ LOG_LEVEL=info
   1. `node:24-alpine`：`npm ci && npm run build` 产出 `web/dist`。
   2. `golang:1.23-alpine`：复制源码、shared 与 dist，`CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/server ./cmd/server`。
   3. `gcr.io/distroless/static-debian12:nonroot`：仅二进制，`EXPOSE 8080`，非 root。
-- `docker-compose.yml`：读 `.env`，映射 `8080:8080`，健康检查 `/api/health`。
+- `docker-compose.yml`：读 `.env`，映射 `8080:8080`；distroless 镜像无 shell/curl，健康状态用外部请求 `/api/health` 检查。
 - `.env.example`：`PORT`、`APP_BASE_URL`、`LOG_LEVEL`；无任何 Key。
 - `assets.go` 使用 `//go:embed all:web/dist` 与 `//go:embed shared/gears/*.json`；本地未构建前端时保留 `web/dist/.gitkeep` 保证 `go build` 通过。
 - README：本地开发（双进程）、构建、Docker、MCP 客户端配置示例、分享/导出、安全提示。
@@ -330,7 +331,7 @@ MCP 客户端配置示例：
 
 1. **脚手架**：根 Go module、`web` Vite+TS+Tailwind v4+Pinia、主题变量、dev 代理、health、静态回退。
 2. **数学与校验**：公式、gcd/lobes/闭合、采样、齿形路径、校验、共享夹具 + Vitest/Go 测试。
-3. **渲染与动画**：三层画布、适配/缩放平移、增量动画、6s 时长、速度、清空、导轨。
+3. **渲染与动画**：三层画布、按模型范围对称适配（固定居中，不缩放平移）、增量动画、6s 时长、速度、清空、导轨。
 4. **预设库**：生成并筛选 60 条 JSON、6 组侧栏、缩略图、搜索/收藏、参数面板、警告条、保存语义、localStorage。
 5. **分享与导出**：JSON 导入导出、分享链接、PNG/SVG 面板。
 6. **MCP**：SDK 接入 `/mcp`、6 个工具、resource/prompt、Go 测试、分享链接打通。
@@ -338,14 +339,14 @@ MCP 客户端配置示例：
 
 ## 14. 验收清单
 
-- [ ] 内切/外切曲线与标准公式一致，闭合、无断点；花瓣数计算正确。
-- [ ] 60 条预设全部加载、分 6 组、签名唯一、缩略图正常；搜索/收藏可用。
-- [ ] 真实齿形齿轮动画 1x 6s 完成，播放/暂停/调速/重播/清空行为符合决策。
-- [ ] 齿轮可保存、导出、导入、分享链接预览并可入库；刷新不丢。
-- [ ] MCP `/mcp` 可被客户端连接，6 个工具可用：schema/预设/校验/补全/分享链接/SVG。
-- [ ] MCP 返回的非法参数被明确拒绝；合法齿轮链接在应用中可预览保存。
-- [ ] 校验规则前后端一致（共享夹具全通过）；去重/近圆/过密提示可见。
-- [ ] PNG（透明/深色/白底，1x/2x/4x）与 SVG 导出为完整曲线、包围盒正确。
-- [ ] 移动端布局可用、无遮挡、手势不冲突；深浅主题一致。
-- [ ] 单容器部署成功，`/api/health` 正常；日志含 requestId 与耗时，无敏感信息泄露。
-- [ ] Vitest、Go test、Playwright 全部通过。
+- [x] 内切/外切曲线与标准公式一致，闭合、无断点；花瓣数计算正确。
+- [x] 60 条预设全部加载、分 6 组、签名唯一、缩略图正常；搜索/收藏可用。
+- [x] 真实齿形齿轮动画 1x 6s 完成，播放/暂停/调速/重播/清空行为符合决策。
+- [x] 齿轮可保存、导出、导入、分享链接预览并可入库；刷新不丢。
+- [x] MCP `/mcp` 可被客户端连接，6 个工具可用：schema/预设/校验/补全/分享链接/SVG。
+- [x] MCP 返回的非法参数被明确拒绝；合法齿轮链接在应用中可预览保存。
+- [x] 校验规则前后端一致（共享夹具全通过）；去重/近圆/过密提示可见。
+- [x] PNG（透明/深色/白底，1x/2x/4x）与 SVG 导出为完整曲线、包围盒正确。
+- [x] 移动端布局可用、无遮挡、手势不冲突；深浅主题一致。
+- [ ] 单容器部署成功，`/api/health` 正常；日志含 requestId 与耗时，无敏感信息泄露（待 Docker daemon 可用时验证镜像构建）。
+- [x] Vitest、Go test、Playwright 全部通过。
