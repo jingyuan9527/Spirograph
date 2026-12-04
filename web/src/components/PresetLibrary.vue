@@ -35,14 +35,19 @@ function matches(gear: GearConfig): boolean {
   return haystack.includes(keyword.value)
 }
 
+/** 收藏项排在组内与「我的」列表前面，便于快速回到常用齿轮。 */
+function favoriteFirst(a: GearConfig, b: GearConfig): number {
+  return Number(settings.isFavorite(b.id)) - Number(settings.isFavorite(a.id))
+}
+
 const groups = computed(() =>
   PRESET_GROUPS.map((group) => ({
     ...group,
-    items: group.items.filter(matches),
+    items: group.items.filter(matches).sort(favoriteFirst),
   })).filter((group) => group.items.length > 0),
 )
 
-const mineList = computed(() => store.mine.filter(matches))
+const mineList = computed(() => store.mine.filter(matches).sort(favoriteFirst))
 
 const totalVisible = computed(() =>
   tab.value === 'presets'
@@ -222,6 +227,7 @@ function duplicateMine(gear: GearConfig): void {
             <span class="block truncate text-[13px] leading-tight">{{ gear.name }}</span>
             <span class="block truncate text-[10px] text-muted">{{ metaLine(gear) }}</span>
           </span>
+          <span v-if="gear.meta?.source === 'ai'" class="chip shrink-0 border-accent/40 text-[10px] text-accent">AI</span>
           <span class="flex shrink-0 items-center gap-0.5">
             <button
               class="icon-btn size-7"
