@@ -1,5 +1,8 @@
 # 万花尺 · Spirograph
 
+[![Release](https://github.com/jingyuan9527/Spirograph/actions/workflows/release.yml/badge.svg)](https://github.com/jingyuan9527/Spirograph/actions/workflows/release.yml)
+[![GHCR](https://img.shields.io/badge/ghcr.io-spirograph-2496ed?logo=docker&logoColor=white)](https://github.com/jingyuan9527/Spirograph/pkgs/container/spirograph)
+
 网页版万花尺：60 条内置齿轮预设、真实齿形滚动动画、笔孔实时调节，支持保存、分享与 PNG/SVG 导出。前端 Vue 3 + TypeScript + Tailwind CSS v4，后端 Go 单二进制托管静态资源，并对外提供 MCP 工具，让外部 AI 客户端参与齿轮设计。
 
 ## 功能
@@ -59,6 +62,22 @@ go run ./cmd/server
 - 国内网络拉取 Go 依赖可设置 `GOPROXY=https://goproxy.cn,direct`、`GOSUMDB=off`、`GOTOOLCHAIN=local`。
 
 ## 构建与部署
+
+### 使用预构建镜像
+
+每次推送 `v*.*.*` 标签，GitHub Actions 都会构建 `linux/amd64` 与 `linux/arm64` 双架构镜像并发布 Release：
+
+```bash
+docker run --rm -p 8080:8080 \
+  -e APP_BASE_URL=http://localhost:8080 \
+  ghcr.io/jingyuan9527/spirograph:0.0.1
+```
+
+- 镜像地址：`ghcr.io/jingyuan9527/spirograph`
+- 标签：版本号（如 `0.0.1`）、`0.0`、`latest`
+- Docker 会按宿主机架构自动选择 amd64 / arm64 镜像
+
+### 本地构建
 
 ```bash
 docker compose up --build
