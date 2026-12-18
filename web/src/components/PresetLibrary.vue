@@ -111,7 +111,7 @@ function duplicateMine(gear: GearConfig): void {
 
 <template>
   <div class="flex h-full min-h-0 flex-col bg-surface" data-testid="preset-library">
-    <div class="shrink-0 space-y-2 border-b border-line px-3 py-3">
+    <div class="preset-tools shrink-0 space-y-2 border-b border-line px-3 py-3">
       <div class="seg grid w-full grid-cols-2">
         <button type="button" :data-active="tab === 'presets'" @click="tab = 'presets'">
           预设库 <span class="ml-0.5 text-[10px] opacity-60">60</span>
@@ -172,8 +172,8 @@ function duplicateMine(gear: GearConfig): void {
             tabindex="0"
             data-testid="preset-row"
             :data-gear-id="gear.id"
-            class="group flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
-            :class="isActive(gear) ? 'bg-surface-2 ring-1 ring-accent/45' : ''"
+            class="preset-row group flex w-full items-center gap-2.5 border-l-2 border-transparent px-2 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
+            :class="isActive(gear) ? 'bg-surface-2 !border-l-accent' : ''"
             @click="pick(gear)"
             @keydown.enter.prevent="pick(gear)"
             @keydown.space.prevent="pick(gear)"
@@ -215,8 +215,8 @@ function duplicateMine(gear: GearConfig): void {
           tabindex="0"
           data-testid="mine-row"
           :data-gear-id="gear.id"
-          class="group flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
-          :class="isActive(gear) ? 'bg-surface-2 ring-1 ring-accent/45' : ''"
+          class="preset-row group flex w-full items-center gap-2.5 border-l-2 border-transparent px-2 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
+          :class="isActive(gear) ? 'bg-surface-2 !border-l-accent' : ''"
           @click="pick(gear)"
           @keydown.enter.prevent="pick(gear)"
         >
@@ -257,3 +257,21 @@ function duplicateMine(gear: GearConfig): void {
     </div>
   </div>
 </template>
+
+<style scoped>
+.preset-tools :deep(.seg) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.preset-row {
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-row {
+    transition: none;
+  }
+}
+</style>

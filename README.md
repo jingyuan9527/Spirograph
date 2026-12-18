@@ -3,7 +3,7 @@
 [![Release](https://github.com/jingyuan9527/Spirograph/actions/workflows/release.yml/badge.svg)](https://github.com/jingyuan9527/Spirograph/actions/workflows/release.yml)
 [![GHCR](https://img.shields.io/badge/ghcr.io-spirograph-2496ed?logo=docker&logoColor=white)](https://github.com/jingyuan9527/Spirograph/pkgs/container/spirograph)
 
-网页版万花尺：60 条内置齿轮预设、真实齿形滚动动画、笔孔实时调节，支持保存、分享与 PNG/SVG 导出。前端 Vue 3 + TypeScript + Tailwind CSS v4，后端 Go 单二进制托管静态资源，并对外提供 MCP 工具，让外部 AI 客户端参与齿轮设计。
+网页版万花尺：60 条内置齿轮预设、真实齿形滚动动画、笔孔实时调节，支持保存、分享、PNG/SVG 与竖屏节奏视频导出。前端 Vue 3 + TypeScript + Tailwind CSS v4，后端 Go 单二进制托管静态资源，并对外提供 MCP 工具，让外部 AI 客户端参与齿轮设计。
 
 ## 功能
 
@@ -13,6 +13,7 @@
 - **调参工作台**：齿数、笔孔比例（1–6 个）、颜色、线宽、速度；参数非法时仍可预览并给出警告，保存/导入/分享会硬校验。
 - **我的齿轮**：localStorage 持久化，刷新不丢；支持收藏、复制、删除。
 - **导入导出**：单条齿轮 JSON 导入/导出；PNG 1x/2x/4x（透明/深色/纯白背景）与 SVG 导出，自动裁到曲线包围盒。
+- **节奏视频**：浏览器端逐帧离线合成 9:16 竖屏短视频，支持 1080×1920 / 720×1280、6/9/12 秒、72–144 BPM、三种动效与合成节拍音轨；画面与落版按平台安全区构图（右侧与底部留给平台 UI），优先导出 H.264 + AAC MP4，不可用时自动回退 VP9 + Opus WebM。
 - **分享链接**：`#g=<base64url(JSON)>`，打开即预览，手动保存后入库。
 - **主题与布局**：深色默认、亮色可切；桌面三栏，移动端上画布下 Tab。
 - **MCP**：`/mcp` Streamable HTTP，提供 schema、预设、校验、组装、分享链接与 SVG 自检工具。
@@ -23,7 +24,7 @@
 | --- | --- |
 | 前端 | Vue 3.5、TypeScript、Vite 8、Tailwind CSS v4、Pinia |
 | 后端 | Go 1.23、`github.com/modelcontextprotocol/go-sdk` v1.2.0 |
-| 测试 | Vitest（前端单元）、`go test`（后端与 MCP）、Playwright（桌面/移动冒烟） |
+| 测试 | Vitest（前端单元）、`go test`（后端与 MCP）、Playwright（桌面/移动冒烟与视频导出） |
 | 部署 | 单 Docker 镜像（distroless static），静态资源与预设编译进二进制 |
 
 ## 目录
@@ -104,6 +105,8 @@ docker compose up --build
 - 快捷键：空格播放/暂停，`R` 重播，`C` 清空轨迹（输入框内不触发）。
 - 保存：当前条目已在「我的齿轮」中则原地更新，否则弹出命名后新建。
 - 导出图片只包含完整曲线，不含齿轮与导轨。
+- 「制作节奏视频」用于生成可直接发布的竖屏视频；导出过程逐帧合成，不录屏，不依赖实时播放速度。
+- 视频导出需要支持 WebCodecs 的较新版本 Chrome / Edge；首选项为 MP4，浏览器缺少 H.264/AAC 时会切换为 WebM。
 
 ## 校验规则
 
@@ -151,6 +154,8 @@ cd web && npm test
 # 端到端（首次需 npx playwright install chromium）
 cd web && npm run test:e2e
 ```
+
+端到端测试覆盖桌面和 Pixel 7 视口下的工作台流程，并包含真实导出短视频与 Chromium 解码检查。若机器没有 Playwright Chromium，先运行 `npm run test:e2e:install`。
 
 ## 说明
 

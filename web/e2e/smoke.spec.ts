@@ -95,3 +95,31 @@ test('移动端无横向滚动且 Tab 可用', async ({ page }) => {
     await expect(page.locator('[data-testid=param-panel]:visible')).toBeVisible()
   }
 })
+
+test('节奏视频工作台可打开预览并显示编码能力', async ({ page }) => {
+  await page.goto('/')
+  await openTab(page, 'params')
+  const panel = page.locator('[data-testid=param-panel]:visible')
+  await panel.locator('[data-testid=video-export-open]').click()
+  await expect(page.getByRole('heading', { name: '节奏视频' })).toBeVisible()
+  await expect(page.locator('[data-testid=video-preview]')).toBeVisible()
+  await expect(page.getByRole('button', { name: '导出视频' })).toBeVisible()
+  const layout = await page.locator('.video-sheet').evaluate((el) => ({
+    width: el.getBoundingClientRect().width,
+    viewport: document.documentElement.clientWidth,
+  }))
+  expect(layout.width).toBeLessThanOrEqual(layout.viewport)
+  const ink = await page.locator('[data-testid=video-preview]').evaluate((canvas: HTMLCanvasElement) => {
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return 0
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+    let count = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] + data[i + 1] + data[i + 2] > 80) count++
+    }
+    return count
+  })
+  expect(ink).toBeGreaterThan(10_000)
+  await page.getByRole('button', { name: '关闭', exact: true }).last().click()
+  await expect(page.getByRole('heading', { name: '节奏视频' })).toBeHidden()
+})

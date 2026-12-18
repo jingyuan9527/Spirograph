@@ -23,3 +23,7 @@ coverage/
 .idea/
 .vscode/
 *.swp
+.go-cache/
+.gomodcache/
+.npm-cache/
+artifacts/

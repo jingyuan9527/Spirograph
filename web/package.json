@@ -13,8 +13,10 @@
     "test:e2e:install": "playwright install chromium"
   },
   "dependencies": {
+    "mp4-muxer": "^5.2.2",
     "pinia": "^4.1.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.47",
+    "webm-muxer": "^5.1.4"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

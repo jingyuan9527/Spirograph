@@ -41,7 +41,7 @@ export const useSettingsStore = defineStore('settings', () => {
   function applyTheme(): void {
     document.documentElement.dataset.theme = theme.value
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme.value === 'dark' ? '#0b0f14' : '#f6f7f9')
+    if (meta) meta.setAttribute('content', theme.value === 'dark' ? '#0b0b0a' : '#e9e6de')
   }
 
   function toggleTheme(): void {

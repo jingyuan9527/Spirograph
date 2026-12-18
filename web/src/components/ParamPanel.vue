@@ -11,6 +11,7 @@ import type { GearMode } from '@/types'
 const emit = defineEmits<{
   share: []
   export: []
+  video: []
 }>()
 
 const workbench = useWorkbenchStore()
@@ -136,9 +137,9 @@ const exportDisabled = computed(() => issues.value.length > 0)
 
 <template>
   <div class="flex h-full min-h-0 flex-col bg-surface" data-testid="param-panel">
-    <div v-if="cfg" class="min-h-0 flex-1 overflow-y-auto thin-scroll px-3.5 py-3">
+    <div v-if="cfg" class="param-body min-h-0 flex-1 overflow-y-auto thin-scroll px-3.5 py-3">
       <!-- 名称与摘要 -->
-      <div class="flex items-start gap-2">
+      <div class="param-head flex items-start gap-2">
         <input
           class="field !border-transparent !bg-transparent px-1 text-[15px] font-semibold"
           :value="cfg.name"
@@ -165,7 +166,7 @@ const exportDisabled = computed(() => issues.value.length > 0)
       </div>
 
       <!-- 模式与齿数 -->
-      <section class="mb-4">
+      <section class="param-section">
         <div class="field-label mb-1.5">传动方式</div>
         <div class="seg grid w-full grid-cols-2">
           <button type="button" data-testid="mode-inner" :data-active="cfg.mode === 'inner'" @click="setMode('inner')">
@@ -179,7 +180,7 @@ const exportDisabled = computed(() => issues.value.length > 0)
         </div>
       </section>
 
-      <section class="mb-4 grid grid-cols-2 gap-2.5">
+      <section class="param-section grid grid-cols-2 gap-2.5">
         <label class="block">
           <span class="field-label mb-1.5">固定齿环 R</span>
           <input class="field tabular-nums" type="number" min="12" max="240" step="1" :value="cfg.baseTeeth" @change="onBaseInput" />
@@ -188,13 +189,10 @@ const exportDisabled = computed(() => issues.value.length > 0)
           <span class="field-label mb-1.5">滚动齿轮 r</span>
           <input class="field tabular-nums" type="number" min="4" max="240" step="1" :value="cfg.rollingTeeth" @change="onRollingInput" />
         </label>
-        <p class="col-span-2 -mt-1 text-[10px] leading-relaxed text-muted">
-          半径按齿数等比缩放。内切需 r &lt; R；齿轮比决定花瓣数与曲线疏密。
-        </p>
       </section>
 
       <!-- 笔孔 -->
-      <section class="mb-4">
+      <section class="param-section">
         <div class="field-label mb-1.5">
           <span>笔孔</span>
           <span class="text-accent normal-case">当前 {{ holePercent }}%</span>
@@ -244,7 +242,7 @@ const exportDisabled = computed(() => issues.value.length > 0)
       </section>
 
       <!-- 样式 -->
-      <section class="mb-4">
+      <section class="param-section">
         <div class="field-label mb-1.5">
           <span>颜色与线宽</span>
           <span class="normal-case">{{ lineWidth.toFixed(1) }} px</span>
@@ -286,7 +284,7 @@ const exportDisabled = computed(() => issues.value.length > 0)
       </section>
 
       <!-- 速度 -->
-      <section class="mb-5">
+      <section class="param-section">
         <div class="field-label mb-1.5">
           <span>动画速度</span>
           <span class="normal-case">{{ speed.toFixed(2) }}x</span>
@@ -308,15 +306,28 @@ const exportDisabled = computed(() => issues.value.length > 0)
       </section>
 
       <!-- 操作 -->
-      <div class="grid grid-cols-2 gap-2">
+      <div class="param-actions grid grid-cols-2 gap-2">
         <button class="btn btn-primary py-2" type="button" data-testid="save" @click="save">保存</button>
         <button class="btn py-2" type="button" @click="saveAs">另存为</button>
+        <button
+          class="btn col-span-2 py-2"
+          type="button"
+          data-testid="video-export-open"
+          :disabled="exportDisabled"
+          @click="emit('video')"
+        >
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="5" width="13" height="14" rx="2" />
+            <path d="m16 10 5-3v10l-5-3" />
+          </svg>
+          制作节奏视频
+        </button>
         <button class="btn py-2" type="button" data-testid="share" :disabled="exportDisabled" @click="emit('share')">分享链接</button>
         <button class="btn py-2" type="button" data-testid="export" :disabled="exportDisabled" @click="emit('export')">导出图片</button>
       </div>
       <button class="btn btn-ghost mt-2 w-full text-[12px]" type="button" @click="exportJSON">导出 JSON</button>
 
-      <p class="mt-3 pb-2 text-center text-[10px] leading-relaxed text-muted">
+      <p class="param-note pb-2 text-[10px] leading-relaxed text-muted">
         {{
           workbench.sharedPreview
             ? '这是分享链接的预览，点保存后才会加入「我的齿轮」。'
@@ -326,3 +337,28 @@ const exportDisabled = computed(() => issues.value.length > 0)
     </div>
   </div>
 </template>
+
+<style scoped>
+.param-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.param-section {
+  margin-bottom: 15px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.param-actions {
+  padding-top: 1px;
+}
+
+.param-note {
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  text-align: left;
+  line-height: 1.55;
+}
+</style>

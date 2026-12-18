@@ -7,6 +7,7 @@ import PresetLibrary from '@/components/PresetLibrary.vue'
 import ShareDialog from '@/components/ShareDialog.vue'
 import TopBar from '@/components/TopBar.vue'
 import UiOverlay from '@/components/UiOverlay.vue'
+import VideoExportDialog from '@/components/VideoExportDialog.vue'
 import { buildShareLink, parseShareHash } from '@/lib/share'
 import { issuesText, normalizeGear, validateGear } from '@/lib/validate'
 import { useUiStore } from '@/stores/ui'
@@ -18,6 +19,7 @@ const ui = useUiStore()
 
 const mobileTab = ref<'presets' | 'params'>('params')
 const exportOpen = ref(false)
+const videoOpen = ref(false)
 const shareOpen = ref(false)
 const shareURL = ref('')
 const shareName = ref('')
@@ -97,12 +99,16 @@ function onKeydown(event: KeyboardEvent): void {
       exportOpen.value = false
       return
     }
+    if (videoOpen.value) {
+      videoOpen.value = false
+      return
+    }
     if (shareOpen.value) {
       shareOpen.value = false
       return
     }
   }
-  if (ui.confirmState || ui.promptState || exportOpen.value || shareOpen.value) return
+  if (ui.confirmState || ui.promptState || exportOpen.value || videoOpen.value || shareOpen.value) return
   if (isTyping(event.target)) return
   if (event.code === 'Space') {
     event.preventDefault()
@@ -128,7 +134,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex h-dvh flex-col overflow-hidden">
+  <div class="app-shell flex h-dvh flex-col overflow-hidden">
     <TopBar />
 
     <main class="flex min-h-0 flex-1">
@@ -150,18 +156,38 @@ onBeforeUnmount(() => {
           </div>
           <div class="min-h-0 flex-1 overflow-hidden">
             <PresetLibrary v-if="mobileTab === 'presets'" @select="onMobileSelect" @new="createNew" />
-            <ParamPanel v-else @share="openShare" @export="exportOpen = true" />
+            <ParamPanel v-else @share="openShare" @export="exportOpen = true" @video="videoOpen = true" />
           </div>
         </div>
       </section>
 
       <aside class="hidden w-[340px] shrink-0 flex-col border-l border-line lg:flex xl:w-[360px]">
-        <ParamPanel @share="openShare" @export="exportOpen = true" />
+        <ParamPanel @share="openShare" @export="exportOpen = true" @video="videoOpen = true" />
       </aside>
     </main>
 
     <ExportDialog :open="exportOpen" @close="exportOpen = false" />
+    <VideoExportDialog
+      :open="videoOpen"
+      :config="workbench.current"
+      :hole-index="workbench.holeIndex"
+      @close="videoOpen = false"
+    />
     <ShareDialog :open="shareOpen" :url="shareURL" :name="shareName" @close="shareOpen = false" />
     <UiOverlay />
   </div>
 </template>
+
+<style scoped>
+.app-shell {
+  background:
+    linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--accent) 4%, transparent) 50%, transparent 100%),
+    var(--bg);
+}
+
+@media (max-width: 1023px) {
+  .app-shell {
+    background: var(--bg);
+  }
+}
+</style>

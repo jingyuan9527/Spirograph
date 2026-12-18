@@ -5,24 +5,23 @@ const settings = useSettingsStore()
 </script>
 
 <template>
-  <header class="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-surface px-3 sm:px-5">
+  <header class="flex h-13 shrink-0 items-center gap-3 border-b border-line bg-surface px-3 sm:px-4">
     <div class="flex items-center gap-2.5">
-      <span class="relative flex size-8 items-center justify-center rounded-xl border border-line bg-surface-2 text-accent">
-        <svg viewBox="0 0 32 32" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="16" cy="16" r="11" opacity="0.35" />
+      <span class="topbar-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" class="size-[19px]" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="16" cy="16" r="11" opacity="0.32" />
           <circle cx="16" cy="16" r="5.5" />
           <circle cx="16" cy="5" r="2.4" />
-          <path d="M16 5c6 0 11 5 11 11" stroke-dasharray="2 2" opacity="0.6" />
+          <path d="M16 5c6 0 11 5 11 11" stroke-dasharray="2 2" opacity="0.72" />
         </svg>
       </span>
-      <div class="leading-tight">
-        <h1 class="text-[15px] font-semibold tracking-wide">万花尺</h1>
-        <p class="text-[9px] tracking-[0.22em] text-muted uppercase">Spirograph Studio</p>
-      </div>
+      <h1 class="text-[14px] font-semibold">万花尺</h1>
+      <span class="topbar-divider hidden sm:block" aria-hidden="true" />
+      <span class="hidden text-[10px] text-muted sm:inline">参数化光绘工作台</span>
     </div>
 
     <div class="ml-auto flex items-center gap-1">
-      <span class="chip mr-1 hidden sm:inline-flex">60 条预设</span>
+      <span class="topbar-count hidden mr-1 sm:inline-flex">60 组齿轮</span>
       <button
         class="icon-btn"
         :class="settings.guides ? 'text-accent' : ''"
@@ -49,3 +48,34 @@ const settings = useSettingsStore()
     </div>
   </header>
 </template>
+
+<style scoped>
+.topbar-mark {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-2));
+  color: var(--accent);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+
+.topbar-count {
+  align-items: center;
+  min-height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+</style>
